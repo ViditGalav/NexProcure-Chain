@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description"
+    content="NexProcure Chain – an end-to-end Web3 procurement platform with AI-powered bid evaluation and on-chain escrow" />
+  <title>NexProcure Chain</title>
+  <style>
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+
+    #splash.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #1e293b;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="splash">
+    <div style="text-align: center;">
+      <div class="splash-spinner" style="margin: 0 auto 12px;"></div>
+      <p style="color: #64748b; font-family: Inter, sans-serif; font-size: 13px;">Loading application...</p>
+    </div>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const s = document.getElementById('splash');
+        if (s) { s.classList.add('done'); setTimeout(() => s.remove(), 500); }
+      }, 300);
+    });
+  </script>
+</body>
+
+</html>

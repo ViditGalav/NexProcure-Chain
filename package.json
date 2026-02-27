@@ -1,0 +1,20 @@
+{
+  "name": "nexprocure-chain-system",
+  "version": "1.0.0",
+  "description": "Blockchain Tender Allocation System - Full-Stack Web3 dApp",
+  "private": true,
+  "scripts": {
+    "install:all": "cd contracts && npm install && cd ../backend && npm install && cd ../frontend && npm install",
+    "hardhat:compile": "cd contracts && npx hardhat compile",
+    "hardhat:node": "cd contracts && npx hardhat node",
+    "hardhat:deploy": "cd contracts && npx hardhat run scripts/deploy.ts --network localhost",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend:dev": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run hardhat:node\" \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "test": "cd contracts && npx hardhat test",
+    "seed": "cd backend && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
